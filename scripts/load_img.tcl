@@ -52,7 +52,7 @@ master_write_16 $jtag_master $CTRL_BASE [list 0x0001]
 puts "Dang nap $TOTAL_WORDS words (640x480) vao SRAM qua JTAG..."
 
 # 5. Day du lieu anh theo tung block (chunk) 4096 words de dat toc do JTAG cao nhat
-set CHUNK_SIZE 4096
+set CHUNK_SIZE 256
 set start_ms [clock milliseconds]
 
 for {set offset 0} {$offset < $TOTAL_WORDS} {incr offset $CHUNK_SIZE} {
@@ -61,8 +61,6 @@ for {set offset 0} {$offset < $TOTAL_WORDS} {incr offset $CHUNK_SIZE} {
         set end_idx [expr {$TOTAL_WORDS - 1}]
     }
     set sub_list [lrange $u16_list $offset $end_idx]
-    
-    # Dia chi byte tren Avalon-MM = MEM_BASE + (word_offset * 2)
     set byte_addr [expr {$MEM_BASE + ($offset * 2)}]
     master_write_16 $jtag_master $byte_addr $sub_list
 }

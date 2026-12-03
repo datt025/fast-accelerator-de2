@@ -6,9 +6,12 @@
    version="1.0"
    description=""
    tags=""
-   categories="" />
+   categories="System" />
  <parameter name="bonusData"><![CDATA[bonusData 
 {
+   element $${FILENAME}
+   {
+   }
    element altpll_0
    {
       datum _sortIndex
@@ -21,7 +24,7 @@
    {
       datum baseAddress
       {
-         value = "8425520";
+         value = "16846896";
          type = "String";
       }
    }
@@ -37,7 +40,7 @@
    {
       datum baseAddress
       {
-         value = "8425472";
+         value = "16846848";
          type = "String";
       }
    }
@@ -50,7 +53,7 @@
       }
       datum baseAddress
       {
-         value = "17825792";
+         value = "524288";
          type = "String";
       }
    }
@@ -66,7 +69,7 @@
    {
       datum baseAddress
       {
-         value = "8423424";
+         value = "16844800";
          type = "String";
       }
    }
@@ -95,7 +98,7 @@
       }
       datum baseAddress
       {
-         value = "17301504";
+         value = "0";
          type = "String";
       }
    }
@@ -127,19 +130,19 @@
    {
       datum baseAddress
       {
-         value = "8425504";
-         type = "String";
-      }
-   }
-   element new_sdram_controller_0.s1
-   {
-      datum baseAddress
-      {
-         value = "0";
+         value = "16846880";
          type = "String";
       }
    }
    element onchip_memory2_0.s1
+   {
+      datum baseAddress
+      {
+         value = "16809984";
+         type = "String";
+      }
+   }
+   element new_sdram_controller_0.s1
    {
       datum baseAddress
       {
@@ -159,10 +162,10 @@
  <parameter name="globalResetBus" value="false" />
  <parameter name="hdlLanguage" value="VERILOG" />
  <parameter name="maxAdditionalLatency" value="1" />
- <parameter name="projectName" value="" />
+ <parameter name="projectName" value="fast_de2.qpf" />
  <parameter name="sopcBorderPoints" value="false" />
  <parameter name="systemHash" value="1" />
- <parameter name="timeStamp" value="1795524923295" />
+ <parameter name="timeStamp" value="1796201415483" />
  <parameter name="useTestBenchNamingPattern" value="false" />
  <instanceScript></instanceScript>
  <interface name="clk" internal="clk_0.clk_in" type="clock" dir="end" />
@@ -279,8 +282,8 @@
   <parameter name="ocimem_ramBlockType" value="Automatic" />
   <parameter name="mmu_ramBlockType" value="Automatic" />
   <parameter name="bht_ramBlockType" value="Automatic" />
-  <parameter name="instAddrWidth" value="24" />
-  <parameter name="dataAddrWidth" value="24" />
+  <parameter name="instAddrWidth" value="25" />
+  <parameter name="dataAddrWidth" value="25" />
   <parameter name="tightlyCoupledDataMaster0AddrWidth" value="1" />
   <parameter name="tightlyCoupledDataMaster1AddrWidth" value="1" />
   <parameter name="tightlyCoupledDataMaster2AddrWidth" value="1" />
@@ -289,8 +292,8 @@
   <parameter name="tightlyCoupledInstructionMaster1AddrWidth" value="1" />
   <parameter name="tightlyCoupledInstructionMaster2AddrWidth" value="1" />
   <parameter name="tightlyCoupledInstructionMaster3AddrWidth" value="1" />
-  <parameter name="instSlaveMapParam"><![CDATA[<address-map><slave name='new_sdram_controller_0.s1' start='0x0' end='0x800000' /><slave name='onchip_memory2_0.s1' start='0x800000' end='0x808000' /><slave name='nios2_qsys_0.jtag_debug_module' start='0x808800' end='0x809000' /><slave name='fast_accelerator_0.csr' start='0x809000' end='0x809020' /><slave name='altpll_0.pll_slave' start='0x809020' end='0x809030' /><slave name='jtag_uart_0.avalon_jtag_slave' start='0x809030' end='0x809038' /></address-map>]]></parameter>
-  <parameter name="dataSlaveMapParam"><![CDATA[<address-map><slave name='nios2_qsys_0.jtag_debug_module' start='0x808800' end='0x809000' /></address-map>]]></parameter>
+  <parameter name="instSlaveMapParam"><![CDATA[<address-map><slave name='new_sdram_controller_0.s1' start='0x800000' end='0x1000000' /><slave name='onchip_memory2_0.s1' start='0x1008000' end='0x1010000' /><slave name='nios2_qsys_0.jtag_debug_module' start='0x1010800' end='0x1011000' /><slave name='fast_accelerator_0.csr' start='0x1011000' end='0x1011020' /><slave name='altpll_0.pll_slave' start='0x1011020' end='0x1011030' /><slave name='jtag_uart_0.avalon_jtag_slave' start='0x1011030' end='0x1011038' /></address-map>]]></parameter>
+  <parameter name="dataSlaveMapParam"><![CDATA[<address-map><slave name='new_sdram_controller_0.s1' start='0x800000' end='0x1000000' /><slave name='onchip_memory2_0.s1' start='0x1008000' end='0x1010000' /><slave name='nios2_qsys_0.jtag_debug_module' start='0x1010800' end='0x1011000' /></address-map>]]></parameter>
   <parameter name="clockFrequency" value="50000000" />
   <parameter name="deviceFamilyName" value="Cyclone II" />
   <parameter name="internalIrqMaskSystemInfo" value="3" />
@@ -566,6 +569,7 @@
   <parameter name="OUT_CNT_W" value="12" />
   <parameter name="DRAIN_CYC" value="16" />
   <parameter name="DMA_BURST_LEN" value="1" />
+  <parameter name="AUTO_CLOCK_CLOCK_RATE" value="50000000" />
  </module>
  <connection
    kind="avalon"
@@ -573,7 +577,7 @@
    start="nios2_qsys_0.instruction_master"
    end="nios2_qsys_0.jtag_debug_module">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00808800" />
+  <parameter name="baseAddress" value="0x01010800" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -582,7 +586,7 @@
    start="nios2_qsys_0.data_master"
    end="nios2_qsys_0.jtag_debug_module">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00808800" />
+  <parameter name="baseAddress" value="0x01010800" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -718,7 +722,7 @@
    start="nios2_qsys_0.instruction_master"
    end="onchip_memory2_0.s1">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00800000" />
+  <parameter name="baseAddress" value="0x01008000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -727,7 +731,7 @@
    start="nios2_qsys_0.instruction_master"
    end="new_sdram_controller_0.s1">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x0000" />
+  <parameter name="baseAddress" value="0x00800000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -736,7 +740,7 @@
    start="nios2_qsys_0.instruction_master"
    end="jtag_uart_0.avalon_jtag_slave">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00809030" />
+  <parameter name="baseAddress" value="0x01011030" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -745,7 +749,7 @@
    start="nios2_qsys_0.instruction_master"
    end="altpll_0.pll_slave">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00809020" />
+  <parameter name="baseAddress" value="0x01011020" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -754,7 +758,7 @@
    start="nios2_qsys_0.instruction_master"
    end="fast_accelerator_0.csr">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00809000" />
+  <parameter name="baseAddress" value="0x01011000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -763,7 +767,7 @@
    start="master_0.master"
    end="fast_accelerator_0.mem">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x01080000" />
+  <parameter name="baseAddress" value="0x0000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -772,7 +776,7 @@
    start="master_0.master"
    end="fast_accelerator_0.ctrl">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x01100000" />
+  <parameter name="baseAddress" value="0x00080000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -781,7 +785,7 @@
    start="fast_accelerator_0.avalon_master_0"
    end="new_sdram_controller_0.s1">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x0000" />
+  <parameter name="baseAddress" value="0x00800000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -797,6 +801,24 @@
    start="nios2_qsys_0.d_irq"
    end="jtag_uart_0.irq">
   <parameter name="irqNumber" value="1" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="13.0"
+   start="nios2_qsys_0.data_master"
+   end="onchip_memory2_0.s1">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x01008000" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="13.0"
+   start="nios2_qsys_0.data_master"
+   end="new_sdram_controller_0.s1">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x00800000" />
+  <parameter name="defaultConnection" value="false" />
  </connection>
  <interconnectRequirement for="$system" name="qsys_mm.clockCrossingAdapter" value="HANDSHAKE" />
  <interconnectRequirement for="$system" name="qsys_mm.maxAdditionalLatency" value="1" />
